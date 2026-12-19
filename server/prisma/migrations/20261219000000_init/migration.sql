@@ -1,0 +1,13 @@
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TYPE "BookingStatus" AS ENUM ('PENDING','CONFIRMED','CANCELLED','CHECKED_IN','CHECKED_OUT');
+CREATE TYPE "PaymentStatus" AS ENUM ('UNPAID','PAID','REFUNDED');
+CREATE TABLE "Admin" ("id" TEXT PRIMARY KEY,"email" TEXT NOT NULL UNIQUE,"passwordHash" TEXT NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "RoomCategory" ("id" TEXT PRIMARY KEY,"slug" TEXT NOT NULL UNIQUE,"name" TEXT NOT NULL,"description" TEXT NOT NULL,"capacity" INTEGER NOT NULL,"beds" INTEGER NOT NULL,"price" INTEGER NOT NULL,"amenities" TEXT[] NOT NULL,"images" TEXT[] NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "Room" ("id" TEXT PRIMARY KEY,"label" TEXT NOT NULL UNIQUE,"categoryId" TEXT NOT NULL REFERENCES "RoomCategory"("id"),"active" BOOLEAN NOT NULL DEFAULT true);
+CREATE TABLE "Booking" ("id" TEXT PRIMARY KEY,"reference" TEXT NOT NULL UNIQUE,"roomId" TEXT NOT NULL REFERENCES "Room"("id"),"checkIn" DATE NOT NULL,"checkOut" DATE NOT NULL,"guests" INTEGER NOT NULL,"name" TEXT NOT NULL,"phone" TEXT NOT NULL,"email" TEXT,"requests" TEXT,"total" INTEGER NOT NULL,"status" "BookingStatus" NOT NULL DEFAULT 'PENDING',"paymentStatus" "PaymentStatus" NOT NULL DEFAULT 'UNPAID',"razorpayOrderId" TEXT,"razorpayPaymentId" TEXT,"holdExpiresAt" TIMESTAMP(3),"source" TEXT NOT NULL DEFAULT 'WEB',"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL);
+CREATE INDEX "Booking_roomId_checkIn_checkOut_idx" ON "Booking"("roomId","checkIn","checkOut");
+ALTER TABLE "Booking" ADD CONSTRAINT "booking_no_overlap" EXCLUDE USING gist ("roomId" WITH =, daterange("checkIn","checkOut",'[)') WITH &&) WHERE ("status" IN ('PENDING','CONFIRMED','CHECKED_IN'));
+CREATE TABLE "Package" ("id" TEXT PRIMARY KEY,"slug" TEXT NOT NULL UNIQUE,"title" TEXT NOT NULL,"duration" TEXT NOT NULL,"description" TEXT NOT NULL,"destinations" TEXT[] NOT NULL,"inclusions" TEXT[] NOT NULL,"exclusions" TEXT[] NOT NULL,"itinerary" JSONB NOT NULL,"transport" TEXT NOT NULL,"price" INTEGER,"images" TEXT[] NOT NULL,"active" BOOLEAN NOT NULL DEFAULT true);
+CREATE TABLE "Enquiry" ("id" TEXT PRIMARY KEY,"packageId" TEXT NOT NULL REFERENCES "Package"("id"),"name" TEXT NOT NULL,"phone" TEXT NOT NULL,"travellers" INTEGER NOT NULL,"travelDate" DATE NOT NULL,"days" INTEGER NOT NULL,"requirements" TEXT,"status" TEXT NOT NULL DEFAULT 'NEW',"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "SiteSetting" ("key" TEXT PRIMARY KEY,"value" JSONB NOT NULL);
+CREATE TABLE "Faq" ("id" TEXT PRIMARY KEY,"question" TEXT NOT NULL,"answer" TEXT NOT NULL,"order" INTEGER NOT NULL DEFAULT 0);

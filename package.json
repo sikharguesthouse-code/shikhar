@@ -1,0 +1,1 @@
+{"name":"shikhar-palace","private":true,"type":"module","scripts":{"dev":"concurrently \"npm run dev -w server\" \"npm run dev -w client\"","build":"prisma generate --schema server/prisma/schema.prisma && npm run build -w client","test":"npm test -w server"},"workspaces":["client","server"],"devDependencies":{"concurrently":"^9.2.1"}}
