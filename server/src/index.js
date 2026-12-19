@@ -8,6 +8,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import multer from 'multer';
+import { put } from '@vercel/blob';
 import { v2 as cloudinary } from 'cloudinary';
 import Razorpay from 'razorpay';
 import { PrismaClient } from '@prisma/client';
@@ -104,8 +105,8 @@ api.put('/admin/settings/:key',auth,wrap(async(req,res)=>{if(!['hotel','home','c
 api.post('/admin/faqs',auth,wrap(async(req,res)=>{const data=parse(z.object({question:z.string(),answer:z.string(),order:z.number().int()}),req,res);if(data)res.status(201).json(await db.faq.create({data}))}));
 api.put('/admin/faqs/:id',auth,wrap(async(req,res)=>{const data=parse(z.object({question:z.string(),answer:z.string(),order:z.number().int()}),req,res);if(data)res.json(await db.faq.update({where:{id:req.params.id},data}))}));
 api.delete('/admin/faqs/:id',auth,wrap(async(req,res)=>{await db.faq.delete({where:{id:req.params.id}});res.json({ok:true})}));
-const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:8*1024*1024},fileFilter:(_,file,cb)=>cb(null,['image/jpeg','image/png','image/webp'].includes(file.mimetype))});
-api.post('/admin/upload',auth,upload.single('image'),wrap(async(req,res)=>{if(!req.file)return fail(res,400,'Upload a JPG, PNG, or WebP image under 8 MB');if(!process.env.CLOUDINARY_CLOUD_NAME)return fail(res,503,'Cloudinary is not configured');cloudinary.config({cloud_name:process.env.CLOUDINARY_CLOUD_NAME,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET});const result=await new Promise((resolve,reject)=>{const stream=cloudinary.uploader.upload_stream({folder:'shikhar-palace',resource_type:'image'},(err,data)=>err?reject(err):resolve(data));stream.end(req.file.buffer)});res.json({url:result.secure_url})}));
+const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:4*1024*1024},fileFilter:(_,file,cb)=>cb(null,['image/jpeg','image/png','image/webp'].includes(file.mimetype))});
+api.post('/admin/upload',auth,upload.single('image'),wrap(async(req,res)=>{if(!req.file)return fail(res,400,'Upload a JPG, PNG, or WebP image under 4 MB');if(process.env.BLOB_READ_WRITE_TOKEN){const extension={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[req.file.mimetype];const blob=await put(`shikhar-palace/${crypto.randomUUID()}.${extension}`,req.file.buffer,{access:'public',contentType:req.file.mimetype});return res.json({url:blob.url})}if(!process.env.CLOUDINARY_CLOUD_NAME)return fail(res,503,'Photo storage is not configured');cloudinary.config({cloud_name:process.env.CLOUDINARY_CLOUD_NAME,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET});const result=await new Promise((resolve,reject)=>{const stream=cloudinary.uploader.upload_stream({folder:'shikhar-palace',resource_type:'image'},(err,data)=>err?reject(err):resolve(data));stream.end(req.file.buffer)});res.json({url:result.secure_url})}));
 app.use('/api',api);
 app.use((err,req,res,next)=>{console.error(err);if(err.code==='P2025')return fail(res,404,'Record not found');if(err.code==='P2002')return fail(res,409,'Already exists');fail(res,500,'An unexpected error occurred')});
 if(!process.env.VERCEL){const port=Number(process.env.PORT||4000);app.listen(port,()=>console.log(`API listening on ${port}`))}

@@ -19,7 +19,7 @@ Create **one Vercel project** with its root at this repository (`D:\shikhar` loc
 
 Vercel no longer operates a first-party Postgres database. Add **Neon Postgres from the Vercel Marketplace** to this project; the database is provisioned and managed through Vercel and injects connection variables. The application uses `DATABASE_URL`. Use the database's direct connection URL to run `npx prisma migrate deploy --schema server/prisma/schema.prisma`, then run `npm run db:seed -w server` once in an environment with the production variables. The migration creates the `btree_gist` extension to enforce non-overlapping room bookings. Enable and verify database backups in the integration settings.
 
-Set `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` as Vercel project environment variables. Set `CLIENT_URL` to the final Vercel or custom-domain HTTPS origin. Set the three Cloudinary variables there for admin photo uploads and the two Razorpay variables there for payments. Keep all secrets server-side. With Razorpay configured, public bookings hold a room for 15 minutes and require checkout; the API verifies the checkout signature before marking payment paid. Without Razorpay, reservations confirm without online payment. Configure the merchant's refund and cancellation policy before accepting live payments.
+Set `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` as Vercel project environment variables. Set `CLIENT_URL` to the final Vercel or custom-domain HTTPS origin. For admin photo uploads, create a public Vercel Blob store connected to this project. Vercel adds `BLOB_READ_WRITE_TOKEN` automatically; uploaded image URLs are saved in PostgreSQL. Cloudinary remains an optional fallback when Blob is not connected. Set the two Razorpay variables there for payments. Keep all secrets server-side. With Razorpay configured, public bookings hold a room for 15 minutes and require checkout; the API verifies the checkout signature before marking payment paid. Without Razorpay, reservations confirm without online payment. Configure the merchant's refund and cancellation policy before accepting live payments.
 
 ### Razorpay setup
 
@@ -29,6 +29,10 @@ Set `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` as Vercel project environm
 4. Test a successful payment, a failed payment, a dismissed checkout, and a delayed webhook with Test Mode keys. Only after those checks should you use Live Mode keys. A payment captured after the room hold expires is marked paid but its room is **not** re-confirmed automatically; the owner must resolve it in the dashboard and Razorpay (including a refund if appropriate).
 
 Point the chosen domain at Vercel and use Vercel's managed HTTPS. The domain and service accounts must be supplied by the owner.
+
+## Photo storage
+
+In the Vercel project, open Storage, create a public Blob store, and connect it to Production. Public access is needed because hotel and room photos are shown to all visitors. New photos uploaded in the admin dashboard go to Blob when `BLOB_READ_WRITE_TOKEN` is present. The app stores each returned URL in PostgreSQL. Existing bundled photos in `client/public/photos` continue to work. Admin uploads accept JPG, PNG, or WebP files under 4 MB.
 
 ## Booking behavior
 
