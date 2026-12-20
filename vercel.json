@@ -3,6 +3,10 @@
   "framework":"vite",
   "buildCommand":"npm run vercel-build",
   "outputDirectory":"client/dist",
+  "redirects":[
+    {"source":"/:path*","has":[{"type":"host","value":"shikhar-theta.vercel.app"}],"destination":"https://shikharpalaceujjain.com/:path*","statusCode":301},
+    {"source":"/:path*","has":[{"type":"host","value":"www.shikharpalaceujjain.com"}],"destination":"https://shikharpalaceujjain.com/:path*","statusCode":301}
+  ],
   "rewrites":[
     {"source":"/api/:path*","destination":"/api/index.js?route=:path*"},
     {"source":"/about","destination":"/seo/about.html"},
