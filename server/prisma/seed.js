@@ -16,6 +16,9 @@ for(const pkg of packages)await db.package.upsert({where:{slug:pkg.slug},update:
 const settings={hotel:{name:'Shikhar Palace',description:'A comfortable family stay in the heart of Ujjain.',heroImage:'/photos/hotel-8.jpeg',logo:'',address:'Ujjain, Madhya Pradesh',mapUrl:'',phone:'',whatsapp:''},home:{headline:'Your Comfortable Stay in the Heart of Ujjain',intro:'Stay close to the moments that matter. Approximately 100 metres from Khade Hanuman and 500 metres from Mahakaleshwar Temple.'},contact:{email:''},gallery:{images:Array.from({length:8},(_,i)=>`/photos/hotel-${i+1}.jpeg`)}};
 for(const [key,value] of Object.entries(settings))await db.siteSetting.upsert({where:{key},update:{},create:{key,value}});
 const hotelSetting=await db.siteSetting.findUnique({where:{key:'hotel'}});
+if(hotelSetting&&(hotelSetting.value.address==='Ujjain, Madhya Pradesh'||!hotelSetting.value.address)){
+  await db.siteSetting.update({where:{key:'hotel'},data:{value:{...hotelSetting.value,address:'5QPF+F3Q Kanch ka Ghoda, Bhagsipura, Lakherwadi, Kamri Marg, Ujjain, Madhya Pradesh 456006'}}});
+}
 if(hotelSetting&&!hotelSetting.value.whatsapp){
   await db.siteSetting.update({where:{key:'hotel'},data:{value:{...hotelSetting.value,whatsapp:'+919753769084'}}});
 }
