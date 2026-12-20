@@ -15,6 +15,10 @@ const packages=[
 for(const pkg of packages)await db.package.upsert({where:{slug:pkg.slug},update:{},create:pkg});
 const settings={hotel:{name:'Shikhar Palace',description:'A comfortable family stay in the heart of Ujjain.',heroImage:'/photos/hotel-8.jpeg',logo:'',address:'Ujjain, Madhya Pradesh',mapUrl:'',phone:'',whatsapp:''},home:{headline:'Your Comfortable Stay in the Heart of Ujjain',intro:'Stay close to the moments that matter. Approximately 100 metres from Khade Hanuman and 500 metres from Mahakaleshwar Temple.'},contact:{email:''},gallery:{images:Array.from({length:8},(_,i)=>`/photos/hotel-${i+1}.jpeg`)}};
 for(const [key,value] of Object.entries(settings))await db.siteSetting.upsert({where:{key},update:{},create:{key,value}});
+const hotelSetting=await db.siteSetting.findUnique({where:{key:'hotel'}});
+if(hotelSetting&&!hotelSetting.value.whatsapp){
+  await db.siteSetting.update({where:{key:'hotel'},data:{value:{...hotelSetting.value,whatsapp:'+919753769084'}}});
+}
 const faqs=[['How far is the hotel from Mahakaleshwar Temple?','Shikhar Palace is approximately 500 metres from Mahakaleshwar Temple.'],['Is parking available?','Nearby parking is available. Please contact us for current details.'],['What are the check-in and check-out times?','Please contact the hotel to confirm current check-in and check-out times.'],['Can I enquire about a tour package?','Yes. Submit an enquiry on a package page and the team will contact you.']];
 if(await db.faq.count()===0)for(let i=0;i<faqs.length;i++)await db.faq.create({data:{question:faqs[i][0],answer:faqs[i][1],order:i}});
 if(process.env.ADMIN_EMAIL&&process.env.ADMIN_PASSWORD){await db.admin.upsert({where:{email:process.env.ADMIN_EMAIL.toLowerCase()},update:{},create:{email:process.env.ADMIN_EMAIL.toLowerCase(),passwordHash:await bcrypt.hash(process.env.ADMIN_PASSWORD,12)}});console.log('Admin account ready')}
