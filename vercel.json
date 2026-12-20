@@ -1,1 +1,23 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":"vite","buildCommand":"npm run vercel-build","outputDirectory":"client/dist","rewrites":[{"source":"/api/:path*","destination":"/api/index.js?route=:path*"},{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "$schema":"https://openapi.vercel.sh/vercel.json",
+  "framework":"vite",
+  "buildCommand":"npm run vercel-build",
+  "outputDirectory":"client/dist",
+  "rewrites":[
+    {"source":"/api/:path*","destination":"/api/index.js?route=:path*"},
+    {"source":"/about","destination":"/seo/about.html"},
+    {"source":"/rooms","destination":"/seo/rooms.html"},
+    {"source":"/rooms/double-bed","destination":"/seo/rooms-double-bed.html"},
+    {"source":"/rooms/four-bed","destination":"/seo/rooms-four-bed.html"},
+    {"source":"/rooms/six-bed","destination":"/seo/rooms-six-bed.html"},
+    {"source":"/packages","destination":"/seo/packages.html"},
+    {"source":"/packages/ujjain-omkareshwar","destination":"/seo/packages-ujjain-omkareshwar.html"},
+    {"source":"/packages/ujjain-omkareshwar-indore","destination":"/seo/packages-ujjain-omkareshwar-indore.html"},
+    {"source":"/gallery","destination":"/seo/gallery.html"},
+    {"source":"/contact","destination":"/seo/contact.html"},
+    {"source":"/faq","destination":"/seo/faq.html"},
+    {"source":"/booking","destination":"/seo/private.html"},
+    {"source":"/confirmation/:reference","destination":"/seo/private.html"},
+    {"source":"/admin/:path*","destination":"/seo/private.html"}
+  ]
+}
