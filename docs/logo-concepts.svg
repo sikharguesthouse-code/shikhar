@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
+<defs>
+  <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f1d799"/><stop offset=".52" stop-color="#c49a57"/><stop offset="1" stop-color="#a67a39"/></linearGradient>
+  <g id="monogram" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="4" d="M28 113V63Q28 37 60 23Q92 37 92 63V113 M35 113V65Q35 44 60 32Q85 44 85 65V113 M24 117H96 M48 20L60 9L72 20"/>
+    <path stroke-width="3" d="M42 69C42 60 49 55 57 56 M43 86C47 93 60 94 64 86C71 72 42 76 43 64 M62 96V56H69C83 56 83 76 69 76H62"/>
+  </g>
+  <g id="arch" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="5" d="M22 112V65Q22 40 42 34Q48 21 60 12Q72 21 78 34Q98 40 98 65V112 M15 118H105 M34 109V67Q34 48 48 43Q52 34 60 28Q68 34 72 43Q86 48 86 67V109"/>
+    <path stroke-width="3" d="M48 112V70Q48 58 60 51Q72 58 72 70V112 M60 58V107 M24 77H33 M87 77H97"/>
+  </g>
+  <g id="spire" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M19 115H101 M25 106H95 M32 105L42 73L50 42L60 18L70 42L78 73L88 105 M43 74H77 M38 88H82 M48 53H72 M53 39H67 M60 17V7 M60 8L75 12L60 15 M49 104V96Q49 87 60 82Q71 87 71 96V104"/>
+  </g>
+</defs>
+<rect width="1500" height="820" fill="#f4f0e8"/>
+<g font-family="Georgia,serif" fill="#102923"><text x="56" y="65" font-size="38">Shikhar Palace</text></g>
+<text x="57" y="96" font-family="Arial,sans-serif" font-size="15" letter-spacing="3" fill="#66736a">UJJAIN · LOGO CONCEPTS</text>
+<g transform="translate(55 130)">
+  <rect width="445" height="640" rx="14" fill="#fffdf8" stroke="#ddd5c5"/>
+  <rect x="16" y="16" width="413" height="330" rx="10" fill="#102923"/>
+  <g transform="translate(153 47) scale(1.15)"><use href="#monogram"/></g>
+  <text x="222.5" y="242" text-anchor="middle" font-family="Georgia,serif" font-size="25" letter-spacing="2.3" fill="#f1d799">SHIKHAR PALACE</text>
+  <text x="222.5" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="5" fill="#d3ad6c">UJJAIN</text>
+  <path d="M160 288H285" stroke="#c49a57" opacity=".6"/>
+  <text x="25" y="389" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#90703d">CONCEPT 01</text>
+  <text x="25" y="428" font-family="Georgia,serif" font-size="29" fill="#102923">Royal SP Monogram</text>
+  <text x="25" y="460" font-family="Arial,sans-serif" font-size="16" fill="#526159">Gold initials in a palace arch.</text>
+  <text x="25" y="525" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#66736a">FAVICON PREVIEW</text>
+  <rect x="25" y="542" width="62" height="62" rx="12" fill="#102923"/><g transform="translate(31 547) scale(.42)"><use href="#monogram"/></g>
+  <rect x="107" y="561" width="22" height="22" rx="4" fill="#102923"/><g transform="translate(108 562) scale(.16)"><use href="#monogram"/></g>
+</g>
+<g transform="translate(527 130)">
+  <rect width="445" height="640" rx="14" fill="#fffdf8" stroke="#ddd5c5"/>
+  <rect x="16" y="16" width="413" height="330" rx="10" fill="#102923"/>
+  <g transform="translate(153 47) scale(1.15)"><use href="#arch"/></g>
+  <text x="222.5" y="242" text-anchor="middle" font-family="Georgia,serif" font-size="25" letter-spacing="2.3" fill="#f1d799">SHIKHAR PALACE</text>
+  <text x="222.5" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="5" fill="#d3ad6c">UJJAIN</text>
+  <path d="M160 288H285" stroke="#c49a57" opacity=".6"/>
+  <text x="25" y="389" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#90703d">CONCEPT 02</text>
+  <text x="25" y="428" font-family="Georgia,serif" font-size="29" fill="#102923">Palace Gateway</text>
+  <text x="25" y="460" font-family="Arial,sans-serif" font-size="16" fill="#526159">A symmetrical architectural doorway.</text>
+  <text x="25" y="525" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#66736a">FAVICON PREVIEW</text>
+  <rect x="25" y="542" width="62" height="62" rx="12" fill="#102923"/><g transform="translate(31 547) scale(.42)"><use href="#arch"/></g>
+  <rect x="107" y="561" width="22" height="22" rx="4" fill="#102923"/><g transform="translate(108 562) scale(.16)"><use href="#arch"/></g>
+</g>
+<g transform="translate(999 130)">
+  <rect width="445" height="640" rx="14" fill="#fffdf8" stroke="#ddd5c5"/>
+  <rect x="16" y="16" width="413" height="330" rx="10" fill="#102923"/>
+  <g transform="translate(153 47) scale(1.15)"><use href="#spire"/></g>
+  <text x="222.5" y="242" text-anchor="middle" font-family="Georgia,serif" font-size="25" letter-spacing="2.3" fill="#f1d799">SHIKHAR PALACE</text>
+  <text x="222.5" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="5" fill="#d3ad6c">UJJAIN</text>
+  <path d="M160 288H285" stroke="#c49a57" opacity=".6"/>
+  <text x="25" y="389" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#90703d">CONCEPT 03</text>
+  <text x="25" y="428" font-family="Georgia,serif" font-size="29" fill="#102923">Shikhar Spire</text>
+  <text x="25" y="460" font-family="Arial,sans-serif" font-size="16" fill="#526159">A spire inspired by temple architecture.</text>
+  <text x="25" y="525" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#66736a">FAVICON PREVIEW</text>
+  <rect x="25" y="542" width="62" height="62" rx="12" fill="#102923"/><g transform="translate(31 547) scale(.42)"><use href="#spire"/></g>
+  <rect x="107" y="561" width="22" height="22" rx="4" fill="#102923"/><g transform="translate(108 562) scale(.16)"><use href="#spire"/></g>
+</g>
+</svg>
